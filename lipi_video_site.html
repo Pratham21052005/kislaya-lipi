@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For My Beautiful Lipi</title>
+  <style>
+    :root{--bg:#0f0f12;--card:#0b0b0d;--accent:#f8f0ff;--muted:#bfb8c9}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#05050a 0%, #0f0f12 100%);color:var(--accent);}
+    .container{width:100%;max-width:980px;margin:32px;padding:18px;box-sizing:border-box}
+
+    /* Video stage */
+    .stage{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(2,6,23,0.7)}
+    video{width:100%;height:auto;display:block;background:#000}
+
+    /* overlay play button if autoplay blocked */
+    .overlay-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .play-btn{pointer-events:auto;background:rgba(255,255,255,0.08);backdrop-filter:blur(4px);border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,0.06)}
+    .play-btn svg{width:36px;height:36px;fill:var(--accent)}
+
+    /* typed message */
+    .message{padding:28px;line-height:1.6;font-size:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));min-height:220px;display:none}
+    .message.show{display:block}
+    .typewriter{white-space:pre-wrap;font-family:Georgia, 'Times New Roman', Times, serif;color:var(--accent)}
+
+    /* small controls */
+    .controls{display:flex;gap:10px;padding:12px;align-items:center;justify-content:flex-end}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer}
+    .btn.primary{border-color:rgba(255,255,255,0.12);color:var(--accent)}
+
+    @media (max-width:600px){.message{font-size:16px;padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="stage" id="stage">
+      <!-- Replace the src value with the exact filename if different. The developer noted the uploaded file name: jugrafiya 2 final [828275C] (1).mp4 -->
+      <video id="video" playsinline muted autoplay preload="auto">
+        <source src="jugrafiya 2 final [828275C] (1).mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="overlay-play" id="overlay" aria-hidden="true">
+        <div class="play-btn" id="playBtn" title="Play">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button class="btn" id="replay">Replay Video</button>
+      <button class="btn primary" id="showText">Show Message Now</button>
+    </div>
+
+    <div class="message" id="message">
+      <div class="typewriter" id="typewriter"></div>
+    </div>
+  </div>
+
+  <script>
+    // Long message to type (exact text provided by user)
+    const MESSAGE = `💌 For My Beautiful Lipi 💌  Lipi,  Every time I look at you, it feels like my heart forgets how to beat for a second — like the world pauses just to admire you. You have this power, this quiet charm, this softness that doesn’t just show on your face but glows from your soul.  When I saw this picture of you, I just stopped for a moment and whispered to myself, “She’s breathtaking.” Because truly, Lipi, you are.  You’re standing there, wearing that white outfit — elegant, soft, and pure — and yet somehow, it feels like the outfit is lucky to be on you. The truth is simple: you make the dress beautiful, not the dress that makes you beautiful.  That’s the magic you have, Lipi. You bring life into everything you touch.  The way your hair falls so gracefully down your back, the way it shines in the dim light — it’s like a dark river flowing under the moonlight. Your face turned slightly, with that gentle smile on your lips — it’s so subtle, yet it holds so much emotion. It’s like your smile tells a story, a story that only someone who truly loves you can understand.  And your eyes… Lipi, your eyes are the kind of calm that makes everything else around you feel peaceful. They have that spark — the kind that doesn’t need words to speak. They already say everything — about your innocence, your confidence, and your inner beauty.  The white you’re wearing doesn’t just shine — it glows, because you’re in it. You look so effortlessly graceful, so naturally beautiful. It’s not loud beauty; it’s soft, elegant, and real. The kind that makes people stare not because of the dress, but because of the presence you carry.  Honestly, when I look at this photo, I don’t just see how beautiful you are — I feel it. There’s something in your aura that pulls me in, every single time.  You know what’s so special about you, Lipi? It’s that your beauty isn’t something you try to create — it’s something that just happens. You could be dressed up for a function, or wearing something simple at home, and you’d still look like the most beautiful woman in the world. Because your beauty doesn’t come from the clothes you wear — it comes from the person you are.  You have this warmth in your soul that shows through your smile. You have a kindness in your heart that glows on your face. You have this natural grace in the way you move, the way you look at things, the way you talk. You are real, Lipi — and that’s the rarest kind of beauty.  This photo of you is more than just a picture — it’s a moment of magic. The lighting, the setting, the background — everything becomes secondary when you’re in the frame. You are the kind of person who can make an ordinary place look extraordinary, just by being there.  Even the shadows in the picture seem to adore you — they fall softly around you, making you shine even more. The way your hair flows, the way your face glows, the way you slightly turn your head — it’s perfection without even trying.  You know, Lipi, you have that kind of beauty that doesn’t just stay on your face — it lingers in someone’s heart.  Your beauty is not just seen, it’s felt. It’s in your voice, your expressions, your little gestures, and that energy you carry. You have this rare combination of innocence and confidence — and that’s what makes you so captivating.  I could look at a thousand pictures of you and still fall in love all over again. But this one — this one feels special. Because it doesn’t just show how gorgeous you are — it shows your essence.  You look like a painting — soft, elegant, and timeless. Your long hair, your delicate features, that graceful posture — everything about this moment feels poetic.  And it makes me think — if you look this beautiful in a simple candid moment, how divine you’d look when you truly dress up, when you let your glow shine even more.  But even then, no outfit could ever compete with your natural beauty. Because you don’t wear the dress — you own it. You give it meaning.  🌙 If beauty was a melody, you’d be the song that never ends. If grace had a face, it would look like you turning back with that soft smile. If perfection could breathe, it would take your name — Lipi.  You have this angelic calmness in your photo — the kind that makes me feel at peace just by looking at you. There’s no exaggeration in saying that you look like a dream come alive.  And the best part? You don’t even try to impress. That’s what makes you so naturally mesmerizing. You don’t need heavy makeup or fancy filters — your realness is what makes you stand out.  Even the stars would envy how you glow in such simplicity.  You know, I imagine you in so many outfits sometimes — In a red saree, you’d look like passion itself. In a black dress, you’d look like mystery wrapped in elegance. In a blue gown, you’d look like a piece of the sky. In a casual kurti, you’d look like serenity walking.  But no matter what I imagine, I always come back to one truth — you make every color, every style, every dress yours. Because you are the art, and everything you wear just becomes a frame that’s lucky to hold you.  You don’t just make clothes look good — you redefine them. You don’t just fit in with trends — you create your own charm.  Lipi, you could wear anything, and it would look beautiful — because the real beauty isn’t in the outfit, it’s in you.  Every time I look at your photo, I can’t help but smile. It’s not just because you look gorgeous — it’s because you remind me of everything good in my life. You remind me of love, peace, warmth, and everything that makes life worth living.  You’re not just the girl I love — you’re the girl who makes my heart calm. You’re not just my girlfriend — you’re my happiness, my comfort, my safe place.  Your beauty is a reflection of your heart — gentle, kind, and pure. You don’t just light up the picture; you light up my world.  Lipi, I want you to know this — You’re the reason I believe in beautiful things. You’re the reason I smile randomly during the day. You’re the reason why my heart feels full, even on ordinary days.  And every time I see you, whether in a photo or in real life, I realize that love isn’t about grand gestures — it’s about moments like this. Moments where I look at you and think, “I can’t believe she’s mine.”  You have no idea how lucky I feel, every single day, to have you.  When I see this photo, I don’t just see how beautiful you look — I see the person I fell in love with. The girl with the warm heart, the contagious laughter, the quiet strength.  You are so much more than your beauty, Lipi. You are love, wrapped in grace. You are magic, wrapped in simplicity.  And this picture — this single frame — captures everything I adore about you.  The confidence in your stance, the softness in your expression, the way your eyes sparkle like tiny universes — it’s like looking at a glimpse of heaven.  You are that kind of girl who doesn’t just enter a room — you change the air around it. Your energy is so peaceful, yet so powerful.  You make everything around you better — the moment, the mood, the people. That’s the kind of person you are.  Lipi, I want you to remember this always — You are beautiful. Inside and out.  Not because of makeup or clothes, but because of you. Because of your heart, your energy, your smile, your soul.  You don’t need anything to enhance your beauty, because it already radiates from within you.  You make every moment worth remembering. You make every place worth being in. You make every picture worth keeping.  ✨ If I could freeze one moment in time, it would be the moment captured in this photo. Because you’re not just looking beautiful — you’re being beautiful.  You’re looking like peace, love, and grace — all combined. You’re looking like the person who could make even the moon shy.  You’re not just someone I love — you’re someone I admire. For your beauty, yes, but more for your heart, your spirit, and your strength.  So, my love, the next time you look in the mirror, I hope you see what I see — A woman so stunning, so graceful, so full of light, that even words fall short to describe her.  And every time you wear something, remember this: It’s not the outfit that shines — it’s you. It’s not the color that glows — it’s your presence. It’s not the dress that makes you special — it’s you who makes the dress beautiful.  Because, Lipi, you are the definition of beauty — not the one found in magazines or screens, but the kind that’s felt by the heart.  So here’s to you, my beautiful Lipi — To your elegance, to your heart, to your light. To the girl who makes every photo a masterpiece. To the girl who doesn’t even know how mesmerizing she truly is.  You are my favorite person, my favorite sight, my favorite everything.  And this picture — this simple, beautiful picture — is proof of how effortlessly stunning you are.  Because Lipi, you don’t just wear beauty — you are beauty.  Forever and always. ❤`;
+
+    const video = document.getElementById('video');
+    const overlay = document.getElementById('overlay');
+    const playBtn = document.getElementById('playBtn');
+    const messageEl = document.getElementById('message');
+    const typeEl = document.getElementById('typewriter');
+    const replayBtn = document.getElementById('replay');
+    const showTextBtn = document.getElementById('showText');
+
+    // Attempt to autoplay; if autoplay blocked, show overlay play button
+    function tryAutoplay() {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.then(()=>{
+          overlay.style.display = 'none';
+        }).catch(()=>{
+          overlay.style.display = 'flex';
+        });
+      }
+    }
+
+    // Show the typewriter message
+    function showMessage(startImmediately=false){
+      video.pause();
+      video.style.display = 'none';
+      overlay.style.display = 'none';
+      messageEl.classList.add('show');
+      typeEl.textContent = '';
+      typeWriter(MESSAGE);
+    }
+
+    // Typewriter implementation
+    function typeWriter(text){
+      const typingSpeed = 18; // ms per character (adjust for faster/slower)
+      let i = 0;
+      // Preserve newlines and multiple spaces
+      function step(){
+        if (i <= text.length){
+          // Convert newline sequences to line breaks for HTML display
+          const chunk = text.slice(0, i);
+          typeEl.innerHTML = chunk.replace(/\n/g,'<br/>');
+          i++;
+          setTimeout(step, typingSpeed);
+        }
+      }
+      step();
+    }
+
+    // Events
+    video.addEventListener('ended', ()=>{
+      showMessage();
+    });
+
+    // If user clicks overlay play button, play with sound enabled
+    playBtn.addEventListener('click', ()=>{
+      video.muted = false;
+      video.play();
+      overlay.style.display = 'none';
+    });
+
+    // Replay video
+    replayBtn.addEventListener('click', ()=>{
+      messageEl.classList.remove('show');
+      typeEl.textContent = '';
+      video.currentTime = 0;
+      video.style.display = 'block';
+      video.muted = true; // keep muted on replay to avoid autoplay issues
+      tryAutoplay();
+    });
+
+    // Show text immediately
+    showTextBtn.addEventListener('click', ()=>{
+      showMessage(true);
+    });
+
+    // Initial attempt to autoplay on load
+    window.addEventListener('load', ()=>{
+      tryAutoplay();
+      // Fallback: if video doesn't start within 1.2s, show overlay
+      setTimeout(()=>{
+        if (video.paused) overlay.style.display = 'flex';
+      },1200);
+    });
+
+    // If user navigates away and returns, ensure correct state
+    document.addEventListener('visibilitychange', ()=>{
+      if (document.hidden) video.pause();
+    });
+  </script>
+</body>
+</html>
